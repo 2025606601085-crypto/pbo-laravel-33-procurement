@@ -35,7 +35,9 @@
                             <label class="block text-sm font-medium">Proposal / Catatan Penawaran</label>
                             <textarea name="proposal" rows="3" class="w-full border-gray-300 rounded mt-1" required></textarea>
                         </div>
-                        <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded text-sm">Kirim Penawaran</button>
+                        <button type="submit" style="background-color: #16a34a; color: white; padding: 8px 16px; border-radius: 6px; font-weight: 600; border: none; cursor: pointer;" class="text-sm">
+                            Kirim Penawaran
+                        </button>
                     </form>
                 </div>
             @endif
@@ -65,7 +67,9 @@
                                     <td class="p-3 border">
                                         <form action="{{ route('bids.accept', $bid) }}" method="POST">
                                             @csrf @method('PATCH')
-                                            <button class="px-3 py-1 bg-blue-600 text-white rounded text-sm">Pilih Pemenang</button>
+                                            <button type="submit" style="background-color: #2563eb; color: white; padding: 6px 12px; border-radius: 6px; font-weight: 600; border: none; cursor: pointer;" class="text-sm">
+                                                Pilih Pemenang
+                                            </button>
                                         </form>
                                     </td>
                                 @endif

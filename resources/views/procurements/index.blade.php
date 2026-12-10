@@ -5,7 +5,7 @@
                 Daftar Paket Pengadaan (E-Procurement)
             </h2>
             @if(Auth::user()->role === 'buyer')
-                <a href="{{ route('procurements.create') }}" class="px-4 py-2 bg-blue-600 text-white rounded text-sm">
+                <a href="{{ route('procurements.create') }}" style="background-color: #2563eb; color: white; padding: 8px 16px; border-radius: 6px; font-weight: 600; text-decoration: none;" class="text-sm">
                     + Buat Paket Pengadaan
                 </a>
             @endif
@@ -37,7 +37,7 @@
                                 <td class="p-3 border">{{ $item->deadline }}</td>
                                 <td class="p-3 border uppercase font-bold">{{ $item->status }}</td>
                                 <td class="p-3 border">
-                                    <a href="{{ route('procurements.show', $item) }}" class="px-3 py-1 bg-indigo-600 text-white rounded text-sm">
+                                    <a href="{{ route('procurements.show', $item) }}" style="background-color: #4f46e5; color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none;" class="text-sm">
                                         Detail & Penawaran
                                     </a>
                                 </td>

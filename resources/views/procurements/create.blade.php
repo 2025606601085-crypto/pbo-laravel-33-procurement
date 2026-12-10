@@ -26,9 +26,13 @@
                         <label class="block font-medium text-sm text-gray-700">Batas Akhir Penawaran</label>
                         <input type="date" name="deadline" class="w-full border-gray-300 rounded mt-1" required>
                     </div>
-                    <div class="flex justify-end space-x-2">
-                        <a href="{{ route('procurements.index') }}" class="px-4 py-2 bg-gray-300 rounded text-sm">Batal</a>
-                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded text-sm">Simpan Paket</button>
+                    <div class="flex justify-end space-x-2 pt-2">
+                        <a href="{{ route('procurements.index') }}" style="background-color: #d1d5db; color: #1f2937; padding: 8px 16px; border-radius: 6px; font-weight: 600; text-decoration: none;" class="text-sm">
+                            Batal
+                        </a>
+                        <button type="submit" style="background-color: #2563eb; color: white; padding: 8px 16px; border-radius: 6px; font-weight: 600; border: none; cursor: pointer;" class="text-sm">
+                            Simpan Paket
+                        </button>
                     </div>
                 </form>
             </div>
