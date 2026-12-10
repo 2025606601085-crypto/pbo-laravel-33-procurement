@@ -15,6 +15,15 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('procurements.index')" :active="request()->routeIs('procurements.*')">
+                        {{ __('Paket Pengadaan') }}
+                    </x-nav-link>
+
+                        @if(Auth::user()->role === 'admin')
+                    <x-nav-link :href="route('admin.vendors.index')" :active="request()->routeIs('admin.vendors.*')">
+                        {{ __('Verifikasi Vendor') }}
+                    </x-nav-link>
+                        @endif
                 </div>
             </div>
 
