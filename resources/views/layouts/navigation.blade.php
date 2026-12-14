@@ -18,6 +18,9 @@
                     <x-nav-link :href="route('procurements.index')" :active="request()->routeIs('procurements.*')">
                         {{ __('Paket Pengadaan') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('contracts.index')" :active="request()->routeIs('contracts.*')">
+                        Kontrak & Laporan
+                    </x-nav-link>
 
                         @if(Auth::user()->role === 'admin')
                     <x-nav-link :href="route('admin.vendors.index')" :active="request()->routeIs('admin.vendors.*')">

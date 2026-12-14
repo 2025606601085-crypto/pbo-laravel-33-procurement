@@ -18,6 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/contracts', [ProcurementController::class, 'contracts'])->name('contracts.index');
 
     // Rute Umum (Semua Role yang Login bisa lihat daftar & detail tender)
     Route::get('/procurements', [ProcurementController::class, 'index'])->name('procurements.index');

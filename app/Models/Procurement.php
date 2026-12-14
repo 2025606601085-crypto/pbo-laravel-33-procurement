@@ -17,4 +17,8 @@ protected $fillable = ['user_id', 'title', 'description', 'budget', 'deadline', 
     {
         return $this->hasMany(Bid::class);
     }
+    public function contract()
+{
+    return $this->hasOne(Contract::class);
+}
 }
