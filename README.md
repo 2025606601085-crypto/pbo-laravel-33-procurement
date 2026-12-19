@@ -1,58 +1,81 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-Procurement Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Nama & Deskripsi Aplikasi
+**E-Procurement Management System** adalah aplikasi web manajemen pengadaan barang dan jasa berbasis **Laravel** yang menerapkan prinsip-prinsip **Pemrograman Berorientasi Objek (PBO)**. Aplikasi ini membantu proses pencatatan paket pengadaan, evaluasi penawaran vendor secara otomatis menggunakan metode *Best Value* dan *Lowest Price*, hingga perhitungan rekapitulasi SPK beserta pajak PPN 11%.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 2. Identitas Mahasiswa
+* **Nama:** Iga Maharani
+* **NPM:** 2025606601085
+* **Kelas:** B (Semester 3)
+* **Program Studi:** Sistem dan Teknologi Informasi
+* **Universitas:** Universitas Muhammadiyah Pringsewu
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 3. Teknologi yang Digunakan
+* **Bahasa Pemrograman:** PHP 8.x
+* **Framework Backend:** Laravel
+* **Autentikasi:** Laravel Breeze
+* **Database:** MySQL (via XAMPP)
+* **Frontend:** Blade Template, Tailwind CSS, Inline CSS
+* **Version Control:** Git & GitHub
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 4. Daftar Fitur Aplikasi
+* **Autentikasi Pengguna:** Login, Register, Logout, dan manajemen profil menggunakan Laravel Breeze.
+* **Dashboard:** Ringkasan statistik dan navigasi cepat ke modul pengadaan.
+* **Manajemen Paket Pengadaan (CRUD):** Tambah, lihat daftar, detail (`procurements.show`), ubah, dan hapus data pengadaan.
+* **Evaluasi Vendor Otomatis:**
+  * Metode **Best Value** (berdasarkan bobot harga dan kualitas teknis).
+  * Metode **Lowest Price** (berdasarkan penawaran harga terendah).
+* **Rekapitulasi SPK & Perhitungan Pajak:** Perhitungan otomatis nilai kontrak dan PPN 11%.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 5. Pemetaan Implementasi 14 Materi PBO
+Berikut adalah pemetaan konsep Pemrograman Berorientasi Objek (PBO) yang diterapkan pada proyek ini:
 
-## Agentic Development
+| No | Materi / Konsep PBO | Nama Class / Interface / File | Keterangan |
+| :-: | :--- | :--- | :--- |
+| 1 | Class & Object | `app/Models/Procurement.php` | Blueprint objek paket pengadaan |
+| 2 | Property & Method | `app/Models/Procurement.php` | Atribut data & method logika bisnis |
+| 3 | Constructor (`__construct`) | `app/Services/...` / Controller | Inisialisasi awal objek/service |
+| 4 | Encapsulation (Public, Protected, Private) | `app/Http/Controllers/ProcurementController.php` | Pembatasan akses properti & method |
+| 5 | Inheritance (Pewarisan) | `app/Models/Procurement.php` extends `Model` | Mewarisi fitur Eloquent Model |
+| 6 | Method Overriding | `app/Services/BestValueEvaluator.php` | Penyesuaian method evaluasi dari induk |
+| 7 | Abstract Class | `app/Services/BaseEvaluator.php` | Kerangka dasar evaluator vendor |
+| 8 | Interface | `app/Contracts/EvaluatorInterface.php` | Kontrak method evaluasi penawaran |
+| 9 | Polymorphism | `BestValueEvaluator` & `LowestPriceEvaluator` | Satu interface, beda perilaku evaluasi |
+| 10 | Trait | `app/Models/User.php` (`HasFactory`, `Notifiable`) | Penggunaan ulang fungsi lintas class |
+| 11 | Static Method & Property | `app/Helpers/TaxCalculator.php` | Perhitungan PPN 11% secara statis |
+| 12 | Namespace & Autoloading | `namespace App\Http\Controllers;` | Pengelompokan struktur folder PSR-4 |
+| 13 | Dependency Injection | `ProcurementController.php` | Menyuntikkan `Request` & Service ke method |
+| 14 | Exception Handling | `try { ... } catch (\Exception $e) { ... }` | Penanganan error saat proses simpan/evaluasi |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
-```bash
-composer require laravel/boost --dev
+---
 
-php artisan boost:install
-```
+## 6. Panduan Instalasi & Konfigurasi Database dari Awal
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+1. **Clone Repository**
+   ```bash
+   git clone https://github.com/2025606601085-crypto/pbo-laravel-33-procurement.git
+   cd pbo-laravel-33-procurement
+   ```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 7. Screenshot Tampilan Aplikasi
 
-## Code of Conduct
+<img width="943" height="438" alt="image" src="https://github.com/user-attachments/assets/af3ce8cb-f9b1-4b4c-b288-4bb31ce4a121" />
+<img width="960" height="451" alt="image" src="https://github.com/user-attachments/assets/52ce7f55-7f63-447a-91d4-b99bb2257de8" />
+<img width="960" height="446" alt="image" src="https://github.com/user-attachments/assets/2645c09b-6182-4913-bca4-0897865bb678" />
+<img width="959" height="425" alt="image" src="https://github.com/user-attachments/assets/da60803a-e34f-40b0-b699-bc9042f13563" />
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   
